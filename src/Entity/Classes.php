@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ClassesRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ClassesRepository::class)]
@@ -18,6 +20,17 @@ class Classes
 
     #[ORM\Column]
     private ?bool $adobtable = null;
+
+    /**
+     * @var Collection<int, Vaccins>
+     */
+    #[ORM\OneToMany(targetEntity: Vaccins::class, mappedBy: 'classe', orphanRemoval: true)]
+    private Collection $vaccins;
+
+    public function __construct()
+    {
+        $this->vaccins = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -44,6 +57,36 @@ class Classes
     public function setAdobtable(bool $adobtable): static
     {
         $this->adobtable = $adobtable;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Vaccins>
+     */
+    public function getVaccins(): Collection
+    {
+        return $this->vaccins;
+    }
+
+    public function addVaccin(Vaccins $vaccin): static
+    {
+        if (!$this->vaccins->contains($vaccin)) {
+            $this->vaccins->add($vaccin);
+            $vaccin->setClasse($this);
+        }
+
+        return $this;
+    }
+
+    public function removeVaccin(Vaccins $vaccin): static
+    {
+        if ($this->vaccins->removeElement($vaccin)) {
+            // set the owning side to null (unless already changed)
+            if ($vaccin->getClasse() === $this) {
+                $vaccin->setClasse(null);
+            }
+        }
 
         return $this;
     }
