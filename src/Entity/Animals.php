@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\AnimalsRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\Sexe;
 
@@ -31,6 +33,65 @@ class Animals
 
     #[ORM\Column(options: ['default' => 0])]
     private ?bool $domestique = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Classes $classe = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Ordres $ordre = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Familles $famille = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Especes $espece = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    private ?Origines $origine = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Menus $menu = null;
+
+    #[ORM\ManyToOne(inversedBy: 'animals')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Cages $cage = null;
+
+    /**
+     * @var Collection<int, Parents>
+     */
+    #[ORM\ManyToMany(targetEntity: Parents::class, inversedBy: 'animals')]
+    private Collection $parents;
+
+    /**
+     * @var Collection<int, Enfants>
+     */
+    #[ORM\ManyToMany(targetEntity: Enfants::class, inversedBy: 'animals')]
+    private Collection $enfants;
+
+    /**
+     * @var Collection<int, Employes>
+     */
+    #[ORM\ManyToMany(targetEntity: Employes::class, inversedBy: 'animals')]
+    private Collection $employes;
+
+    /**
+     * @var Collection<int, Adoptants>
+     */
+    #[ORM\ManyToMany(targetEntity: Adoptants::class, mappedBy: 'animals')]
+    private Collection $adoptants;
+
+    public function __construct()
+    {
+        $this->parents = new ArrayCollection();
+        $this->enfants = new ArrayCollection();
+        $this->employes = new ArrayCollection();
+        $this->adoptants = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -105,6 +166,189 @@ class Animals
     public function setDomestique(bool $domestique): static
     {
         $this->domestique = $domestique;
+
+        return $this;
+    }
+
+    public function getClasse(): ?Classes
+    {
+        return $this->classe;
+    }
+
+    public function setClasse(?Classes $classe): static
+    {
+        $this->classe = $classe;
+
+        return $this;
+    }
+
+    public function getOrdre(): ?Ordres
+    {
+        return $this->ordre;
+    }
+
+    public function setOrdre(?Ordres $ordre): static
+    {
+        $this->ordre = $ordre;
+
+        return $this;
+    }
+
+    public function getFamille(): ?Familles
+    {
+        return $this->famille;
+    }
+
+    public function setFamille(?Familles $famille): static
+    {
+        $this->famille = $famille;
+
+        return $this;
+    }
+
+    public function getEspece(): ?Especes
+    {
+        return $this->espece;
+    }
+
+    public function setEspece(?Especes $espece): static
+    {
+        $this->espece = $espece;
+
+        return $this;
+    }
+
+    public function getOrigine(): ?Origines
+    {
+        return $this->origine;
+    }
+
+    public function setOrigine(?Origines $origine): static
+    {
+        $this->origine = $origine;
+
+        return $this;
+    }
+
+    public function getMenu(): ?Menus
+    {
+        return $this->menu;
+    }
+
+    public function setMenu(?Menus $menu): static
+    {
+        $this->menu = $menu;
+
+        return $this;
+    }
+
+    public function getCage(): ?Cages
+    {
+        return $this->cage;
+    }
+
+    public function setCage(?Cages $cage): static
+    {
+        $this->cage = $cage;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Parents>
+     */
+    public function getParents(): Collection
+    {
+        return $this->parents;
+    }
+
+    public function addParent(Parents $parent): static
+    {
+        if (!$this->parents->contains($parent)) {
+            $this->parents->add($parent);
+        }
+
+        return $this;
+    }
+
+    public function removeParent(Parents $parent): static
+    {
+        $this->parents->removeElement($parent);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Enfants>
+     */
+    public function getEnfants(): Collection
+    {
+        return $this->enfants;
+    }
+
+    public function addEnfant(Enfants $enfant): static
+    {
+        if (!$this->enfants->contains($enfant)) {
+            $this->enfants->add($enfant);
+        }
+
+        return $this;
+    }
+
+    public function removeEnfant(Enfants $enfant): static
+    {
+        $this->enfants->removeElement($enfant);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Employes>
+     */
+    public function getEmployes(): Collection
+    {
+        return $this->employes;
+    }
+
+    public function addEmploye(Employes $employe): static
+    {
+        if (!$this->employes->contains($employe)) {
+            $this->employes->add($employe);
+        }
+
+        return $this;
+    }
+
+    public function removeEmploye(Employes $employe): static
+    {
+        $this->employes->removeElement($employe);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Adoptants>
+     */
+    public function getAdoptants(): Collection
+    {
+        return $this->adoptants;
+    }
+
+    public function addAdoptant(Adoptants $adoptant): static
+    {
+        if (!$this->adoptants->contains($adoptant)) {
+            $this->adoptants->add($adoptant);
+            $adoptant->addAnimal($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAdoptant(Adoptants $adoptant): static
+    {
+        if ($this->adoptants->removeElement($adoptant)) {
+            $adoptant->removeAnimal($this);
+        }
 
         return $this;
     }
