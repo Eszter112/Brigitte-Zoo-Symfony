@@ -21,7 +21,7 @@ class Vaccins
     private ?string $nom = null;
 
     #[ORM\ManyToOne(inversedBy: 'vaccins')]
-    #[ORM\JoinColumn(nullable: false, unique: true)]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Classes $classe = null;
 
     /**
