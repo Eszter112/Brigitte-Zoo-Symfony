@@ -48,8 +48,6 @@ class Carnets
         return $this->id;
     }
 
-
-
     public function getProchaineVaccination(): ?\DateTime
     {
         return $this->prochaineVaccination;
@@ -63,6 +61,11 @@ class Carnets
     }
 
     public function getAnimal(): ?Animals
+    {
+        return $this->animal;
+    }
+  
+    public function getProchaineVaccination(): ?\DateTime
     {
         return $this->animal;
     }
