@@ -25,6 +25,17 @@ class Classes
     private ?bool $adobtable = null;
 
     /**
+     * @var Collection<int, Vaccins>
+     */
+    #[ORM\OneToMany(targetEntity: Vaccins::class, mappedBy: 'classe', orphanRemoval: true)]
+    private Collection $vaccins;
+
+    public function __construct()
+    {
+        $this->vaccins = new ArrayCollection();
+    }
+  
+    /**
      * @var Collection<int, Animals>
      */
     #[ORM\OneToMany(targetEntity: Animals::class, mappedBy: 'classe')]
@@ -65,6 +76,24 @@ class Classes
     }
 
     /**
+     * @return Collection<int, Vaccins>
+     */
+    public function getVaccins(): Collection
+    {
+        return $this->vaccins;
+    }
+
+      public function addVaccin(Vaccins $vaccin): static
+    {
+        if (!$this->vaccins->contains($vaccin)) {
+            $this->vaccins->add($vaccin);
+            $vaccin->setClasse($this);
+        }
+
+        return $this;
+    }
+     
+     /**
      * @return Collection<int, Animals>
      */
     public function getAnimals(): Collection
@@ -82,6 +111,18 @@ class Classes
         return $this;
     }
 
+    public function removeVaccin(Vaccins $vaccin): static
+    {
+        if ($this->vaccins->removeElement($vaccin)) {
+            // set the owning side to null (unless already changed)
+            if ($vaccin->getClasse() === $this) {
+                $vaccin->setClasse(null);
+            }
+        }
+
+        return $this;
+    }
+    
     public function removeAnimal(Animals $animal): static
     {
         if ($this->animals->removeElement($animal)) {

@@ -21,6 +21,10 @@ class Employes
     #[ORM\Column(length: 50)]
     private ?string $prenom = null;
 
+    #[ORM\ManyToOne(inversedBy: 'employe')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Menus $menus = null;
+  
     /**
      * @var Collection<int, Allees>
      */
@@ -83,6 +87,18 @@ class Employes
         return $this;
     }
 
+    public function getMenus(): ?Menus
+    {
+        return $this->menus;
+    }
+
+    public function setMenus(?Menus $menus): static
+    {
+        $this->menus = $menus;
+
+        return $this;
+    }
+  
     /**
      * @return Collection<int, Allees>
      */

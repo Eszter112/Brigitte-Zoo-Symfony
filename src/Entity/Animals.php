@@ -34,6 +34,8 @@ class Animals
     #[ORM\Column(options: ['default' => 0])]
     private ?bool $domestique = null;
 
+    #[ORM\OneToOne(mappedBy: 'animal', cascade: ['persist', 'remove'])]
+    private ?Carnets $carnets = null;
     #[ORM\ManyToOne(inversedBy: 'animals')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Classes $classe = null;
@@ -167,6 +169,22 @@ class Animals
     {
         $this->domestique = $domestique;
 
+        return $this;
+    }
+
+    public function getCarnets(): ?Carnets
+    {
+        return $this->carnets;
+    }
+
+    public function setCarnets(Carnets $carnets): static
+    {
+        // set the owning side of the relation if necessary
+        if ($carnets->getAnimal() !== $this) {
+            $carnets->setAnimal($this);
+        }
+
+        $this->carnets = $carnets;
         return $this;
     }
 
@@ -349,7 +367,6 @@ class Animals
         if ($this->adoptants->removeElement($adoptant)) {
             $adoptant->removeAnimal($this);
         }
-
         return $this;
     }
 }
