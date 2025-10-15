@@ -8,7 +8,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
-
 #[ORM\Entity(repositoryClass: ClassesRepository::class)]
 class Classes
 {
@@ -33,18 +32,15 @@ class Classes
     public function __construct()
     {
         $this->vaccins = new ArrayCollection();
+        $this->animals = new ArrayCollection();
     }
-  
+
     /**
      * @var Collection<int, Animals>
      */
     #[ORM\OneToMany(targetEntity: Animals::class, mappedBy: 'classe')]
     private Collection $animals;
 
-    public function __construct()
-    {
-        $this->animals = new ArrayCollection();
-    }
 
     public function getId(): ?int
     {
@@ -83,7 +79,7 @@ class Classes
         return $this->vaccins;
     }
 
-      public function addVaccin(Vaccins $vaccin): static
+    public function addVaccin(Vaccins $vaccin): static
     {
         if (!$this->vaccins->contains($vaccin)) {
             $this->vaccins->add($vaccin);
@@ -92,10 +88,10 @@ class Classes
 
         return $this;
     }
-     
-     /**
-     * @return Collection<int, Animals>
-     */
+
+    /**
+    * @return Collection<int, Animals>
+    */
     public function getAnimals(): Collection
     {
         return $this->animals;
@@ -122,7 +118,7 @@ class Classes
 
         return $this;
     }
-    
+
     public function removeAnimal(Animals $animal): static
     {
         if ($this->animals->removeElement($animal)) {

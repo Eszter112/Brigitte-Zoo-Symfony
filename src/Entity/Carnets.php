@@ -64,11 +64,6 @@ class Carnets
     {
         return $this->animal;
     }
-  
-    public function getProchaineVaccination(): ?\DateTime
-    {
-        return $this->animal;
-    }
 
     public function setAnimal(Animals $animal): static
     {
