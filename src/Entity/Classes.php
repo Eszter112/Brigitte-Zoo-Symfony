@@ -9,6 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: ClassesRepository::class)]
+#[UniqueEntity(fields: ['nom'])]
 class Classes
 {
     #[ORM\Id]
@@ -16,7 +17,7 @@ class Classes
     #[ORM\Column]
     private ?int $id = null;
 
-    #[UniqueEntity(fields: ['nom'])]
+
     #[ORM\Column(length: 50, unique: true)]
     private ?string $nom = null;
 
@@ -90,8 +91,8 @@ class Classes
     }
 
     /**
-    * @return Collection<int, Animals>
-    */
+     * @return Collection<int, Animals>
+     */
     public function getAnimals(): Collection
     {
         return $this->animals;
