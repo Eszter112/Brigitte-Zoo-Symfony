@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\OrdresRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: OrdresRepository::class)]
 class Ordres
@@ -13,6 +14,7 @@ class Ordres
     #[ORM\Column]
     private ?int $id = null;
 
+    #[UniqueEntity(fields: ['nom'])]
     #[ORM\Column(length: 50, unique: true)]
     private ?string $nom = null;
 

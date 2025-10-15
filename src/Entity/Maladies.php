@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\MaladiesRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: MaladiesRepository::class)]
 class Maladies
@@ -13,6 +14,7 @@ class Maladies
     #[ORM\Column]
     private ?int $id = null;
 
+    #[UniqueEntity(fields: ['nom'])]
     #[ORM\Column(length: 100, unique: true)]
     private ?string $nom = null;
 
