@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Especes{% endblock %}
+
+{% block body %}
+    <h1>Create new Especes</h1>
+
+    {{ include('especes/_form.html.twig') }}
+
+    <a href="{{ path('app_especes_index') }}">back to list</a>
+{% endblock %}

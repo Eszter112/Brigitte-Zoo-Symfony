@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Origines{% endblock %}
+
+{% block body %}
+    <h1>Create new Origines</h1>
+
+    {{ include('origines/_form.html.twig') }}
+
+    <a href="{{ path('app_origines_index') }}">back to list</a>
+{% endblock %}

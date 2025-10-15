@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New CarnetVaccins{% endblock %}
+
+{% block body %}
+    <h1>Create new CarnetVaccins</h1>
+
+    {{ include('carnet_vaccins/_form.html.twig') }}
+
+    <a href="{{ path('app_carnet_vaccins_index') }}">back to list</a>
+{% endblock %}

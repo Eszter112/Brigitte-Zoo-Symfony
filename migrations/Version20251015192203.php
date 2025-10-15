@@ -28,7 +28,7 @@ final class Version20251015192203 extends AbstractMigration
         $this->addSql('CREATE TABLE adresses (id SERIAL NOT NULL, rue_et_numero VARCHAR(100) DEFAULT NULL, ville VARCHAR(50) NOT NULL, code_postal VARCHAR(25) DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE allees (id SERIAL NOT NULL, employe_id INT NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_C0C219041B65292 ON allees (employe_id)');
-        $this->addSql('CREATE TABLE animals (id SERIAL NOT NULL, classe_id INT NOT NULL, ordre_id INT NOT NULL, famille_id INT NOT NULL, espece_id INT NOT NULL, origine_id INT DEFAULT NULL, menu_id INT NOT NULL, cage_id INT NOT NULL, nom VARCHAR(100) NOT NULL, race VARCHAR(50) NOT NULL, sexe VARCHAR(255) NOT NULL, date_naissance TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, date_arrivee TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, domestique BOOLEAN DEFAULT false NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE animals (id SERIAL NOT NULL, classe_id INT NOT NULL, ordre_id INT NOT NULL, famille_id INT NOT NULL, espece_id INT NOT NULL, origine_id INT DEFAULT NULL, menu_id INT NOT NULL, cage_id INT NOT NULL, nom VARCHAR(100) NOT NULL, race VARCHAR(50) NOT NULL, sexe VARCHAR(255) NOT NULL, date_naissance DATETIME NOT NULL, date_arrivee DATETIME NOT NULL, domestique BOOLEAN DEFAULT false NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_966C69DD8F5EA509 ON animals (classe_id)');
         $this->addSql('CREATE INDEX IDX_966C69DD9291498C ON animals (ordre_id)');
         $this->addSql('CREATE INDEX IDX_966C69DD97A77B84 ON animals (famille_id)');
@@ -87,7 +87,7 @@ final class Version20251015192203 extends AbstractMigration
         $this->addSql('CREATE TABLE vaccins (id SERIAL NOT NULL, classe_id INT NOT NULL, nom VARCHAR(100) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_530925E06C6E55B5 ON vaccins (nom)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_530925E08F5EA509 ON vaccins (classe_id)');
-        $this->addSql('CREATE TABLE messenger_messages (id BIGSERIAL NOT NULL, body TEXT NOT NULL, headers TEXT NOT NULL, queue_name VARCHAR(190) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, available_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, delivered_at TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE messenger_messages (id BIGSERIAL NOT NULL, body TEXT NOT NULL, headers TEXT NOT NULL, queue_name VARCHAR(190) NOT NULL, created_at DATETIME NOT NULL, available_at DATETIME NOT NULL, delivered_at DATETIME NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_75EA56E0FB7336F0 ON messenger_messages (queue_name)');
         $this->addSql('CREATE INDEX IDX_75EA56E0E3BD61CE ON messenger_messages (available_at)');
         $this->addSql('CREATE INDEX IDX_75EA56E016BA31DB ON messenger_messages (delivered_at)');
