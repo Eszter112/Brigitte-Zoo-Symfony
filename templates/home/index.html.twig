@@ -1,20 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Accueil
+{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+	<div class="container mt-4">
+		<div class="alert alert-success text-center">
+			<h1>Bienvenue au Zoo de Brigitte !</h1>
+			<p class="lead">
+				Ici, chaque animal a une histoire… et peut-être une nouvelle famille grâce à vous
+			</p>
+			<p>
+				Explorez les espèces, découvrez leurs origines, et si le cœur vous en dit,
+				<strong>adoptez</strong>
+				un compagnon !
+			</p>
+			<a href="{{ path('app_adoptants_index') }}" class="btn btn-outline-secondary btn-lg mt-2">
+				Voir les animaux à adopter
+			</a>
+		</div>
+	</div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+	<div class="container mt-4">
+		<h2 class="text-center mb-4">Liste des animaux</h2>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/Users/valentin/Documents/Work/Formation DWWM/M12/brigitte-symfony/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>/Users/valentin/Documents/Work/Formation DWWM/M12/brigitte-symfony/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+		<div class="row justify-content-center">
+			{% for animal in animaux %}
+				<div class="col-md-3">
+					<div class="card mb-4 shadow-sm">
+						<div class="card-body">
+							<h5 class="card-title">{{ animal.nom }}</h5>
+							<p class="card-text">{{ animal.race }}</p>
+							<div class="d-flex justify-content-between align-items-center">
+								<a href="{{ path('app_animals_show', { id: animal.id }) }}" class="btn btn-sm btn-outline-primary">
+									Voir
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
 {% endblock %}
