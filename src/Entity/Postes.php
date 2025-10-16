@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
+#[UniqueEntity(fields: ['nom'])]
 #[ORM\Entity(repositoryClass: PostesRepository::class)]
 class Postes
 {
@@ -16,7 +17,6 @@ class Postes
     #[ORM\Column]
     private ?int $id = null;
 
-    #[UniqueEntity(fields: ['nom'])]
     #[ORM\Column(length: 50, unique: true)]
     private ?string $nom = null;
 

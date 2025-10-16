@@ -8,8 +8,8 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
-#[ORM\Entity(repositoryClass: MaladiesRepository::class)]
 #[UniqueEntity(fields: ['nom'])]
+#[ORM\Entity(repositoryClass: MaladiesRepository::class)]
 class Maladies
 {
     #[ORM\Id]

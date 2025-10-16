@@ -126,7 +126,7 @@ class Animals
 
     public function getSexe(): ?string
     {
-        return $this->sexe;
+        return $this->sexe->name;
     }
 
     public function setSexe(Sexe $sexe): static
