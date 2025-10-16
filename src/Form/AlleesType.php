@@ -16,7 +16,7 @@ class AlleesType extends AbstractType
         $builder
             ->add('employe', EntityType::class, [
                 'class' => Employes::class,
-                'choice_label' => 'id',
+                'choice_label' => 'nom',
             ])
         ;
     }

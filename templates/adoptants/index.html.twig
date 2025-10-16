@@ -1,37 +1,48 @@
-{% extends 'base.html.twig' %}
+{% extends 'base.html.twig' %} {% block title %}Adoptants index{% endblock %} {%
+block body %}
+<h1>Adoptants index</h1>
 
-{% block title %}Adoptants index{% endblock %}
-
-{% block body %}
-    <h1>Adoptants index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Prenom</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Adresse</th>
+            <th>Animaux adoptés</th>
+            <th>actions</th>
+        </tr>
+    </thead>
+    <tbody>
         {% for adoptant in adoptants %}
-            <tr>
-                <td>{{ adoptant.id }}</td>
-                <td>{{ adoptant.nom }}</td>
-                <td>{{ adoptant.prenom }}</td>
-                <td>
-                    <a href="{{ path('app_adoptants_show', {'id': adoptant.id}) }}">show</a>
-                    <a href="{{ path('app_adoptants_edit', {'id': adoptant.id}) }}">edit</a>
-                </td>
-            </tr>
+        <tr>
+            <td>{{ adoptant.id }}</td>
+            <td>{{ adoptant.nom }}</td>
+            <td>{{ adoptant.prenom }}</td>
+            <td>
+                {{ adoptant.adresse.rueEtNumero }}
+                {{ adoptant.adresse.codePostal }}
+                {{ adoptant.adresse.ville }}
+            </td>
+            {% for animal in adoptant.animals %}
+            <td>{{ animal.nom }}Ò</td>
+            {% endfor %}
+            <td>
+                <a href="{{ path('app_adoptants_show', { id: adoptant.id }) }}"
+                    >show</a
+                >
+                <a href="{{ path('app_adoptants_edit', { id: adoptant.id }) }}"
+                    >edit</a
+                >
+            </td>
+        </tr>
         {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
+        <tr>
+            <td colspan="4">no records found</td>
+        </tr>
         {% endfor %}
-        </tbody>
-    </table>
+    </tbody>
+</table>
 
-    <a href="{{ path('app_adoptants_new') }}">Create new</a>
+<a href="{{ path('app_adoptants_new') }}">Create new</a>
 {% endblock %}
