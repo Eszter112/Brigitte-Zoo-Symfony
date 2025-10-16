@@ -1,33 +1,38 @@
-{% extends 'base.html.twig' %}
+{% extends 'base.html.twig' %} {% block title %}Cages index{% endblock %} {%
+block body %}
+<h1>Cages index</h1>
 
-{% block title %}Cages index{% endblock %}
-
-{% block body %}
-    <h1>Cages index</h1>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Fonctionnalité</th>
+            <th>Employés assignés</th>
+            <th>Animaux dans la cage</th>
+            <th>actions</th>
+        </tr>
+    </thead>
+    <tbody>
         {% for cage in cages %}
-            <tr>
-                <td>{{ cage.id }}</td>
-                <td>
-                    <a href="{{ path('app_cages_show', {'id': cage.id}) }}">show</a>
-                    <a href="{{ path('app_cages_edit', {'id': cage.id}) }}">edit</a>
-                </td>
-            </tr>
+        <tr>
+            <td>{{ cage.id }}</td>
+            <td>{{ cage.fonctionnalite.nom }}</td>
+            {% for employe in cage.employes %}
+            <td>{{ employe.nom }}</td>
+            {% endfor %}
+            <td>{{ cage.animals.count }}</td>
+            <td>
+                <a href="{{ path('app_cages_show', { id: cage.id }) }}">show</a>
+                <a href="{{ path('app_cages_edit', { id: cage.id }) }}">edit</a>
+            </td>
+        </tr>
         {% else %}
-            <tr>
-                <td colspan="2">no records found</td>
-            </tr>
+        <tr>
+            <td colspan="2">no records found</td>
+        </tr>
         {% endfor %}
-        </tbody>
-    </table>
+    </tbody>
+</table>
 
-    <a href="{{ path('app_cages_new') }}">Create new</a>
+<a href="{{ path('app_cages_new') }}">Create new</a>
 {% endblock %}
