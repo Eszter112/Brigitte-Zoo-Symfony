@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Cages{% endblock %}
+
+{% block body %}
+    <h1>Create new Cages</h1>
+
+    {{ include('cages/_form.html.twig') }}
+
+    <a href="{{ path('app_cages_index') }}">back to list</a>
+{% endblock %}
