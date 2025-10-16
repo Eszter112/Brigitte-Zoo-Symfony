@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cages{% endblock %}
+
+{% block body %}
+    <h1>Cages</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ cage.id }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_cages_index') }}">back to list</a>
+
+    <a href="{{ path('app_cages_edit', {'id': cage.id}) }}">edit</a>
+
+    {{ include('cages/_delete_form.html.twig') }}
+{% endblock %}
