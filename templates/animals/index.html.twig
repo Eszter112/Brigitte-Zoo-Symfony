@@ -1,50 +1,49 @@
-{% extends 'base.html.twig' %} {% block title %}Animals index{% endblock %} {%
+{% extends 'base.html.twig' %}
+{% block title %}Animals index
+{% endblock %}
+{%
 block body %}
-<h1>Animals index</h1>
+	<h1>Animals index</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Nom</th>
-            <th>Race</th>
-            <th>Sexe</th>
-            <th>DateNaissance</th>
-            <th>DateArrivee</th>
-            <th>Domestique</th>
-            <th>actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for animal in animals %}
-        <tr>
-            <td>{{ animal.id }}</td>
-            <td>{{ animal.nom }}</td>
-            <td>{{ animal.race }}</td>
-            <td>{{ animal.sexe.value }}</td>
-            <td>
-                {{ animal.dateNaissance ? animal.dateNaissance|date('Y-m-d H:i:s') : '' }}
-            </td>
-            <td>
-                {{ animal.dateArrivee ? animal.dateArrivee|date('Y-m-d H:i:s') : '' }}
-            </td>
-            <td>{{ animal.domestique ? "Yes" : "No" }}</td>
-            <td>
-                <a href="{{ path('app_animals_show', { id: animal.id }) }}"
-                    >show</a
-                >
-                <a href="{{ path('app_animals_edit', { id: animal.id }) }}"
-                    >edit</a
-                >
-            </td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="8">no records found</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+	<table class="table">
+		<thead>
+			<tr>
 
-<a href="{{ path('app_animals_new') }}">Create new</a>
+				<th>Nom</th>
+				<th>Race</th>
+				<th>Sexe</th>
+				<th>DateNaissance</th>
+				<th>DateArrivee</th>
+				<th>Domestique</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for animal in animals %}
+				<tr>
+
+					<td>{{ animal.nom }}</td>
+					<td>{{ animal.race }}</td>
+					<td>{{ animal.sexe.value }}</td>
+					<td>
+						{{ animal.dateNaissance ? animal.dateNaissance|date('Y-m-d H:i:s') : '' }}
+					</td>
+					<td>
+						{{ animal.dateArrivee ? animal.dateArrivee|date('Y-m-d H:i:s') : '' }}
+					</td>
+					<td>{{ animal.domestique ? "Yes" : "No" }}</td>
+					<td>
+						<a href="{{ path('app_animals_show', { id: animal.id }) }}">show</a>
+						<a href="{{ path('app_animals_edit', { id: animal.id }) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="8">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_animals_new') }}">Create new</a>
 {% endblock %}

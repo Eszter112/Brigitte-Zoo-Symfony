@@ -1,52 +1,41 @@
-{% extends 'base.html.twig' %} {% block title %}CarnetVaccins index{% endblock
-%} {% block body %}
-<h1>CarnetVaccins index</h1>
+{% extends 'base.html.twig' %}
+{% block title %}CarnetVaccins index
+{% endblock
+%}
+{% block body %}
+	<h1>CarnetVaccins index</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>DateVaccination</th>
-            <th>Carnet</th>
-            <th>Vaccin</th>
-            <th>actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for carnet_vaccin in carnet_vaccins %}
-        <tr>
-            <td>{{ carnet_vaccin.id }}</td>
-            <td>
-                {{ carnet_vaccin.dateVaccination ? carnet_vaccin.dateVaccination|date('Y-m-d') : '' }}
-            </td>
-            <td>{{ carnet_vaccin.carnet.animal.nom }}</td>
-            <td>{{ carnet_vaccin.vaccin.nom }}</td>
-            <td>
-                <a
-                    href="{{
-                        path('app_carnet_vaccins_show', {
-                            id: carnet_vaccin.id
-                        })
-                    }}"
-                    >show</a
-                >
-                <a
-                    href="{{
-                        path('app_carnet_vaccins_edit', {
-                            id: carnet_vaccin.id
-                        })
-                    }}"
-                    >edit</a
-                >
-            </td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="3">no records found</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+	<table class="table">
+		<thead>
+			<tr>
 
-<a href="{{ path('app_carnet_vaccins_new') }}">Create new</a>
+				<th>DateVaccination</th>
+				<th>Carnet</th>
+				<th>Vaccin</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for carnet_vaccin in carnet_vaccins %}
+				<tr>
+
+					<td>
+						{{ carnet_vaccin.dateVaccination ? carnet_vaccin.dateVaccination|date('Y-m-d') : '' }}
+					</td>
+					<td>{{ carnet_vaccin.carnet.animal.nom }}</td>
+					<td>{{ carnet_vaccin.vaccin.nom }}</td>
+					<td>
+						<a href="{{ path('app_carnet_vaccins_show', { id: carnet_vaccin.id }) }}">show</a>
+						<a href="{{ path('app_carnet_vaccins_edit', { id: carnet_vaccin.id }) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_carnet_vaccins_new') }}">Create new</a>
 {% endblock %}

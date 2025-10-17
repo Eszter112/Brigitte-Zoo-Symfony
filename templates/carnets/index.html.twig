@@ -1,40 +1,39 @@
-{% extends 'base.html.twig' %} {% block title %}Carnets index{% endblock %} {%
+{% extends 'base.html.twig' %}
+{% block title %}Carnets index
+{% endblock %}
+{%
 block body %}
-<h1>Carnets index</h1>
+	<h1>Carnets index</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>ProchaineVaccination</th>
-            <th>Animal</th>
-            <th>actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for carnet in carnets %}
-        <tr>
-            <td>{{ carnet.id }}</td>
-            <td>
-                {{ carnet.prochaineVaccination ? carnet.prochaineVaccination|date('Y-m-d') : '' }}
-            </td>
-            <td>{{ carnet.animal.nom }}</td>
-            <td>
-                <a href="{{ path('app_carnets_show', { id: carnet.id }) }}"
-                    >show</a
-                >
-                <a href="{{ path('app_carnets_edit', { id: carnet.id }) }}"
-                    >edit</a
-                >
-            </td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="3">no records found</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+	<table class="table">
+		<thead>
+			<tr>
 
-<a href="{{ path('app_carnets_new') }}">Create new</a>
+				<th>ProchaineVaccination</th>
+				<th>Animal</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for carnet in carnets %}
+				<tr>
+
+					<td>
+						{{ carnet.prochaineVaccination ? carnet.prochaineVaccination|date('Y-m-d') : '' }}
+					</td>
+					<td>{{ carnet.animal.nom }}</td>
+					<td>
+						<a href="{{ path('app_carnets_show', { id: carnet.id }) }}">show</a>
+						<a href="{{ path('app_carnets_edit', { id: carnet.id }) }}">edit</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="3">no records found</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_carnets_new') }}">Create new</a>
 {% endblock %}
