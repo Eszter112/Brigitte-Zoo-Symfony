@@ -4,7 +4,7 @@
 {% endblock %}
 
 {% block body %}
-	<div class="container mt-4">
+	<div class="container">
 		<div class="alert alert-success text-center">
 			<h1>Bienvenue au Zoo de Brigitte !</h1>
 			<p class="lead">
@@ -13,19 +13,19 @@
 			<p>
 				Explorez les espèces, découvrez leurs origines, et si le cœur vous en dit, adoptez un compagnon !
 			</p>
-			<a href="{{ path('app_adoptants_index') }}" class="btn btn-outline-secondary btn-lg mt-2">
+			<a href="{{ path('app_adoptants_index') }}" class="btn btn-outline-secondary mt-2">
 				Voir les animaux à adopter
 			</a>
 		</div>
 	</div>
 
-	<div class="container mt-4">
-		<h2 class="text-center mb-4">Liste des animaux</h2>
+	<div class="container">
+		<h2>Liste des animaux</h2>
 
 		<div class="row justify-content-center">
 			{% for animal in animaux %}
 				<div class="col-md-3">
-					<div class="card mb-4 shadow-sm">
+					<div class="card shadow-sm">
 						<div class="card-body">
 							<h5 class="card-title">{{ animal.nom }}</h5>
 							<p class="card-text">{{ animal.race }}</p>

@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20251017072802 extends AbstractMigration
+final class Version20251017135846 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,10 +20,9 @@ final class Version20251017072802 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE adoptants ADD CONSTRAINT FK_C0B2B2F24DE7DC5C FOREIGN KEY (adresse_id) REFERENCES adresses (id)');
-        $this->addSql('ALTER TABLE adoptants_animals ADD CONSTRAINT FK_56979FBB239D7CD4 FOREIGN KEY (adoptants_id) REFERENCES adoptants (id) ON DELETE CASCADE');
+        $this->addSql('CREATE TABLE profile (id INT AUTO_INCREMENT NOT NULL, prenom VARCHAR(50) DEFAULT NULL, nom VARCHAR(50) DEFAULT NULL, adresse LONGTEXT DEFAULT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
+        $this->addSql('ALTER TABLE adoptants CHANGE adresse_id adresse_id INT NOT NULL');
         $this->addSql('ALTER TABLE adoptants_animals ADD CONSTRAINT FK_56979FBB132B9E58 FOREIGN KEY (animals_id) REFERENCES animals (id) ON DELETE CASCADE');
-        $this->addSql('DROP INDEX id ON adresses');
         $this->addSql('ALTER TABLE adresses CHANGE id id INT AUTO_INCREMENT NOT NULL');
         $this->addSql('DROP INDEX id ON allees');
         $this->addSql('ALTER TABLE allees CHANGE id id INT AUTO_INCREMENT NOT NULL');
@@ -96,17 +95,17 @@ final class Version20251017072802 extends AbstractMigration
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
+        $this->addSql('DROP TABLE profile');
         $this->addSql('ALTER TABLE carnet_vaccins DROP FOREIGN KEY FK_E05334A2FA207516');
         $this->addSql('ALTER TABLE carnet_vaccins DROP FOREIGN KEY FK_E05334A29B14AC76');
         $this->addSql('ALTER TABLE carnet_vaccins CHANGE id id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL');
         $this->addSql('CREATE UNIQUE INDEX id ON carnet_vaccins (id)');
         $this->addSql('ALTER TABLE fonctionnalites CHANGE id id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL');
         $this->addSql('CREATE UNIQUE INDEX id ON fonctionnalites (id)');
-        $this->addSql('ALTER TABLE adoptants_animals DROP FOREIGN KEY FK_56979FBB239D7CD4');
         $this->addSql('ALTER TABLE adoptants_animals DROP FOREIGN KEY FK_56979FBB132B9E58');
         $this->addSql('ALTER TABLE animals_employes DROP FOREIGN KEY FK_2A4E4BA1132B9E58');
         $this->addSql('ALTER TABLE animals_employes DROP FOREIGN KEY FK_2A4E4BA1F971F91F');
-        $this->addSql('ALTER TABLE adoptants DROP FOREIGN KEY FK_C0B2B2F24DE7DC5C');
+        $this->addSql('ALTER TABLE adoptants CHANGE adresse_id adresse_id BIGINT UNSIGNED DEFAULT NULL');
         $this->addSql('ALTER TABLE cages DROP FOREIGN KEY FK_73408278E6975D2');
         $this->addSql('ALTER TABLE cages DROP FOREIGN KEY FK_73408274477C5D8');
         $this->addSql('ALTER TABLE cages CHANGE id id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL');
@@ -133,7 +132,6 @@ final class Version20251017072802 extends AbstractMigration
         $this->addSql('ALTER TABLE vaccins CHANGE id id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL');
         $this->addSql('CREATE UNIQUE INDEX id ON vaccins (id)');
         $this->addSql('ALTER TABLE adresses CHANGE id id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL');
-        $this->addSql('CREATE UNIQUE INDEX id ON adresses (id)');
         $this->addSql('ALTER TABLE employes DROP FOREIGN KEY FK_A94BC0F014041B84');
         $this->addSql('ALTER TABLE employes DROP FOREIGN KEY FK_A94BC0F04DE7DC5C');
         $this->addSql('ALTER TABLE employes DROP FOREIGN KEY FK_A94BC0F0A0905086');
