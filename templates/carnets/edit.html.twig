@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Carnets{% endblock %}
+
+{% block body %}
+    <h1>Edit Carnets</h1>
+
+    {{ include('carnets/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_carnets_index') }}">back to list</a>
+
+    {{ include('carnets/_delete_form.html.twig') }}
+{% endblock %}

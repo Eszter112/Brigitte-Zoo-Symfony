@@ -1,17 +1,144 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+	<head>
+		<meta charset="UTF-8"/>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
-</html>
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>"/> {% block stylesheets %}{% endblock %}
+		{% block javascripts %}
+			{% block
+        importmap %}
+				{{
+            importmap("app")
+        }}
+			{% endblock %}
+		{% endblock %}
+
+
+	</head>
+	<body>
+		<header>
+
+
+			<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+				<div class="container-fluid">
+					<div class="collapse navbar-collapse" id="navbarNav">
+						<a class="navbar-brand" href="{{ path('app_home') }}">Accueil</a>
+						{% if app.user %}
+							<ul class="navbar-nav ms-auto d-flex align-items-center gap-2">
+								<li class="nav-item">
+									<strong>Bienvenu
+										{{ app.user.prenom }}
+									</strong>
+								</li>
+								<li class="nav-item">
+									<a class="btn btn-danger" href="{{ path('app_logout') }}">Déconnexion</a>
+								</li>
+							</ul>
+						{% else %}
+							<ul class="navbar-nav ms-auto d-flex align-items-center gap-2">
+								<li class="nav-item">
+									<a class="btn btn-primary border-dark" href="{{ path('app_login') }}">Connexion</a>
+								</li>
+
+								<li class="nav-item">
+									<a class="btn btn-warning" href="{{ path('app_register') }}">Créer un compte</a>
+								</li>
+							</ul>
+
+						{% endif %}
+
+
+						{# <ul class="navbar-nav ms-auto d-flex align-items-center gap-2">
+						
+													<li class="nav-item">
+														<a class="btn btn-primary border-dark" href="{{ path('app_login') }}">Connexion</a>
+													</li>
+													<li class="nav-item">
+														<a class="btn btn-warning" href="{{ path('app_register') }}">Créer un compte</a>
+													</li>
+						
+												</ul> #}
+					</div>
+				</div>
+			</nav>
+
+			<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav flex-wrap w-100">
+
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_animals_index') }}">Animaux</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_classes_index') }}">Classes</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_ordres_index') }}">Ordres</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_familles_index') }}">Familles</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_especes_index') }}">Espèces</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_origines_index') }}">Origines</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_fonctionnalites_index') }}">Fonctionnalités</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_allees_index') }}">Allées</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_cages_index') }}">Cages</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_carnets_index') }}">Carnets</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_vaccins_index') }}">Vaccins</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_maladies_index') }}">Maladies</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_carnet_vaccins_index') }}">Vaccinations</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_carnet_maladies_index') }}">Maladies contractées</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_employes_index') }}">Employés</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_postes_index') }}">Postes</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_menus_index') }}">Menus</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_adresses_index') }}">Adresses</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_parents_index') }}">Parents</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_enfants_index') }}">Enfants</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="{{ path('app_adoptants_index') }}">Adoptants</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+	</body>
+</html></header>{% block body %}{% endblock %}</body></html>

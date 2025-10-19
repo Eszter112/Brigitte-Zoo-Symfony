@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CarnetVaccins{% endblock %}
+
+{% block body %}
+    <h1>CarnetVaccins</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ carnet_vaccin.id }}</td>
+            </tr>
+            <tr>
+                <th>DateVaccination</th>
+                <td>{{ carnet_vaccin.dateVaccination ? carnet_vaccin.dateVaccination|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_carnet_vaccins_index') }}">back to list</a>
+
+    <a href="{{ path('app_carnet_vaccins_edit', {'id': carnet_vaccin.id}) }}">edit</a>
+
+    {{ include('carnet_vaccins/_delete_form.html.twig') }}
+{% endblock %}

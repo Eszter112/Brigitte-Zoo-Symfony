@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Cages{% endblock %}
+
+{% block body %}
+    <h1>Edit Cages</h1>
+
+    {{ include('cages/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_cages_index') }}">back to list</a>
+
+    {{ include('cages/_delete_form.html.twig') }}
+{% endblock %}

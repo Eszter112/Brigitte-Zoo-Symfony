@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fonctionnalites{% endblock %}
+
+{% block body %}
+    <h1>Fonctionnalites</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ fonctionnalite.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ fonctionnalite.nom }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_fonctionnalites_index') }}">back to list</a>
+
+    <a href="{{ path('app_fonctionnalites_edit', {'id': fonctionnalite.id}) }}">edit</a>
+
+    {{ include('fonctionnalites/_delete_form.html.twig') }}
+{% endblock %}

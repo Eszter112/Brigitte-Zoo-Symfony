@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="alert alert-success text-center">
+			<h1>Bienvenue au Zoo de Brigitte !</h1>
+			<p class="lead">
+				Ici, chaque animal a une histoire… et peut-être une nouvelle famille grâce à vous
+			</p>
+			<p>
+				Explorez les espèces, découvrez leurs origines, et si le cœur vous en dit, adoptez un compagnon !
+			</p>
+			<a href="{{ path('app_adoptants_index') }}" class="btn btn-outline-secondary mt-2">
+				Voir les animaux à adopter
+			</a>
+		</div>
+	</div>
+
+	<div class="container">
+		<h2>Liste des animaux</h2>
+
+		<div class="row justify-content-center">
+			{% for animal in animaux %}
+				<div class="col-md-3">
+					<div class="card shadow-sm">
+						<div class="card-body">
+							<h5 class="card-title">{{ animal.nom }}</h5>
+							<p class="card-text">{{ animal.race }}</p>
+							<div class="d-flex justify-content-between align-items-center">
+								<a href="{{ path('app_animals_show', { id: animal.id }) }}" class="btn btn-sm btn-outline-primary">
+									Voir
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+
+{% endblock %}
